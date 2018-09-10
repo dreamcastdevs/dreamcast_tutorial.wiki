@@ -5,9 +5,8 @@
 
 First, navitage toward the folder `01_setup_KOS_toolchain`.
 In order to execute the script, you'll neet to set the execute flag on `kos_setup_script.sh`.
-In a terminal, type `chmod +x kos_setup_script.sh`
 
-then run the script it using `./kos_setup_script.sh`
+In a terminal, type `chmod +x kos_setup_script.sh` then run it using `./kos_setup_script.sh`
 
 This script will take a long time to complete (10~ mins on Intel i3 6100) as it is downloading a bunch of dependencies and installing them.
 
