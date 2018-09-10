@@ -1,6 +1,7 @@
 # How to compile the KOS toolchain
-
 *The following has been tested under Linux Mint 18 on 9/9/2018*
+
+This page refers to the tutorial **01_compiling_KOS**
 
 First, you need to `chmod` the `kos_setup_script.sh` file.
 
