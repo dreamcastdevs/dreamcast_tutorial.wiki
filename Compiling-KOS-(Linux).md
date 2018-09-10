@@ -1,10 +1,10 @@
 # How to compile the KOS toolchain
 *The following has been tested under Linux Mint 18 on 9/9/2018*
 
-This page refers to the tutorial **01_compiling_KOS**
+## 01_setup_KOS_toolchain
 
-First, you need to `chmod` the `kos_setup_script.sh` file.
-
+First, navitage toward the folder `01_setup_KOS_toolchain`.
+In order to execute the script, you'll neet to set the execute flag on `kos_setup_script.sh`.
 In a terminal, type `chmod +x kos_setup_script.sh`
 
 then run the script it using `./kos_setup_script.sh`
