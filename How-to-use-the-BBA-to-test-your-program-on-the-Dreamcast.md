@@ -45,12 +45,16 @@ The -c option is useful if you need to use files that are located on your pc. Yo
 
 ## Other info
 
+### Arp
 The arp command used on step 3 will need to be entered everytime you relog/shut down the dreamcast. I've added it to my `environ.sh` script.
 
-Also, you can add a line to your host file in order to replace [local IP adress] to a more friendly name. I've done it using
-sudo nano /etc/hosts
+### Adding a host name
+Also, you can add a line to your host file in order to replace [local IP adress] to a more friendly name.
+
+`sudo nano /etc/hosts`
 then adding the line :
-[code]dreamcast [local IP adress][/code]
-you can now use the name dreamcast (or whatever you named it in front of the [local IP adress]) instead of the adress.
+`dreamcast [local IP adress]`
+
+You can now refer do `dreamcast` instead of your usual `[local IP adress]`
 
 _Other info at [CubicVR](https://github.com/cjcliffe/CubicVR/wiki/Dreamcast:-dc-load-ip)_
