@@ -1,119 +1,46 @@
 # Setting up dc-load-ip for network builds.
-_Original source from [CubicVR](https://github.com/cjcliffe/CubicVR/wiki/Dreamcast:-dc-load-ip)_
 
-### Prerequisites
+This is a tutorial to get DC-TOOL-IP running on linux.
+My setup has the dreamcast is connected directly to my computer, no router in between.
 
-Ensure you have the packages 'wodim' and 'binutils-dev' or the compile will fail.  You will also need to have a cd recorder ready and connected to the system with blank disc.
+## Dreamcast side
+Get DC-LOAD-IP 1.0.4 from this source - http://download.sizious.com/dc/dctool/dcload-ip-1.0.4.7z
 
-### Downloading dc-load-ip with GIT
+This is selfboot .cdi image. I've burned it with imgburn without any problem.
 
-First clone the dc-load-ip GIT repository:
+Next, boot DC-LOAD-IP in your dreamcast, with your BBA connected in order to get your BBA mac adress.
 
-```sh
-~$ cd /opt/toolchains
-git clone git://github.com/thentenaar/dc-load-ip.git
-# .. repository cloned to /toolchains/dc-load-ip/ here .. 
-```
+The third line is your MAC adress. It should look something like 00:04:5d:2a:0f.
+Note that down we'll need it later.
 
-### Prepare a path for the tool
+## oOmputer side
+We'll use the arp fonction to get your computer to "give" an IP adress to your Dreamcast based on its mac adress. In a terminal, enter:
 
-By default `/usr/local/dc/bin will` be included in the binary PATH via KOS environment.  We can use this to create a place for dc-load-ip to go.
+` sudo arp -s [local IP adress] [MAC adress]`
 
-Create folders and set permissions:
-```sh
-sudo mkdir /usr/local/dc
-sudo mkdir /usr/local/dc/bin
-sudo chown myusername:myusername /usr/local/dc/bin
-```
+`[local IP adress]` is any valid IP adress that you want to assign to your dreamcast
+`[MAC adress]` is your dreamcast's MAC adress, look at step 2.
 
-### Set up the network configuration for the DC
+the local IP adress should be in the same range as your network. in my setup, my ethernet port is set on port 192.168.5.100. the [local IP adress] is 192.168.5.99.  if you don't know your network range, you can use `ifconfig` in a terminal to find out. I wont cover this here.
 
-It's preferable to use the ARP version to make sure the CD can be used with the DC on any network configuration.  To configure ARP mode edit the `Makefile.cfg` file in the `/opt/toolchains/dc-load-ip` folder, and change the network section to look like the one below instead of the default.  Also update the installation folder with the `/usr/local/dc/bin` path we created above.
+At this point, you should be able to see if your dreamcast is connected, a simple ping command should do the job. Make sure you dreamcast is powered on.
+`ping [local IP adress] <- replace this be the adress you assigned in step 3.`
+you should get a message like : 64 byte from [local IP adress] .... blabla ... time=xx ms
 
-```sh
-# the ip of your dreamcast - set to 0.0.0.0 if you want to use arp on pc
-DREAMCAST_IP   = 000.000.000.000
-#DREAMCAST_IP    = 192.168.1.253
-#DREAMCAST_IP   = 10.0.0.32
+Let's upload a file using DC-TOOL-IP now!I'm currently using a [pre-compiled dcload-ip](http://napalm-x.thegypsy.com/adk/dc/dcload-ip/index.html) which seems to work fine.
 
-# dir to install dc-tool in
-#TOOLINSTALLDIR  = /home/tim/dc
-TOOLINSTALLDIR = /usr/local/dc/bin
-```
+You can now use that tool to send your file to the DC. Make sure you dreamcast is running the DC-LOAD-IP DC we've used earlier. I've renamed the program to dc-tool-ip for simpler access.
+`dc-tool-ip -t [local IP adress] -x /path/to/your/.bin/of/.elf/file`
 
-### Build dc-load-ip
+You can always run dc-tool-ip without any command to get some info on how to run it.
 
-Change to dc-load-ip folder and build the project.
+## EXTRA STUFF:
 
-```sh
-~$ cd /opt/toolchains/dc-load-ip
-dc-load-ip$ make install
-# ... compiling and installation goes here ...
-```
+*So, you need to know that the arp command used on step 3 will need to be entered everytime you relog/shut down the dreamcast. I've added it to my environ.sh script, but I'm sure there's other way for it to be more "automated"
 
-### Burn the dc-load-ip disc
-
-Make sure you have the 'wodim' packages installed on your system first.  Insert a blank CD-R disc in your burner.  If you have a tool that can burn DiscJuggler images, you can find a pre-built dc-load-ip disc here:
-
- [dcload-ip-104-dj4.cdi](https://dl.dropbox.com/u/5453194/dreamcast/dcload-ip-104-dj4.cdi)
-
-If you burn the pre-built disc image, you can skip to the "Configuring the ARP address for the DC" part of this guide.
-
-### Finding and setting your burner
-
-Run the following to determine your recorder information, this is an example of what is used on my system, your device(s) may differ:
-
-```sh
-wodim --devices
-wodim: Overview of accessible drives (1 found) :
--------------------------------------------------------------------------
- 0  dev='/dev/scd0'	rwrw-- : 'PIONEER' 'DVD-RW  DVR-108'
--------------------------------------------------------------------------
-```
-
-Then take the `dev='/dev/scd0'` part and update the top part of the `/opt/toolchains/dc-load-ip/make-cd/Makefile` to match:
-
-```sh
-CDRECORD        = cdrecord dev='/dev/scd0' speed=1
-SCRAMBLE        = ./scramble
-DD              = dd
-# ... rest of makefile ...
-```
-
-### Save the `scramble` tool source to disk
-
-The burning tool uses a tool called 'scramble' and will fail to burn without it, it's available in source form.  The source is included here, copy/paste/download it from the following GIST into a file called `/opt/toolchains/dc-load-ip/make-cd/scramble.c`
-
-[Scramble.c GIST](https://gist.github.com/3773297)
-
-### Compile scramble
-
-```
-~$ cd /opt/toolchains/dc-load-ip/make-cd
-make-cd$ gcc scramble.c -o scramble
-# ... scramble tool built silently ...
-```
-
-### Burning the disc
-
-With a blank CD-R in the drive, run the following to burn the loader disc for DC:
-
-```
-~$ cd /opt/toolchains/dc-load-ip/make-cd
-make-cd$ make
-# ... disc burning goes here ...
-```
-
-### Configuring the ARP address for the DC
-
-In your `~/.bashrc` file or the `/opt/KallistiOS/environ.sh` script you'll want to add the ARP entry for your DC.  This lets configures the DC to be recognized by your system on the network without having a dynamic or static IP set explicitly on the DC.  
-
-To get started boot up your DC with the dc-load-ip disc and write down the 3rd line that appears (your MAC address), which will look similar to `00:d0:f1:02:4d:4a`.  Keep that handy and add the following to your ~/.bashrc or environ.sh file.  Substitute your MAC address obtained from the DC and your preferred IP address on the network for your DC here:
-
-```sh
-#      <DC IP>      <DC MAC>
-arp -s 192.168.2.43 00:d0:f1:02:4d:4a
-```
-
-Your system should now be prepared to run/debug applications via the network adapter, you may need to open a new shell or run `source ~/.bashrc` to re-initialize your environment and setup the ARP.
-
+*You can add a line to your host file in order to replace [local IP adress] to a more friendly name. I've done it using : 
+[code]sudo nano /etc/hosts[/code]
+then adding the line :
+[code]dreamcast [local IP adress][/code]
+you can now use the name dreamcast (or whatever you named it in front of the [local IP adress]) instead of the adress.
+_Other info at [CubicVR](https://github.com/cjcliffe/CubicVR/wiki/Dreamcast:-dc-load-ip)_
