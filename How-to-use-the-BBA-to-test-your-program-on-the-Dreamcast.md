@@ -26,7 +26,7 @@ the local IP adress should be in the same range as your network. In my setup, my
 
 At this point, you should be able to see if your dreamcast is connected.
 
-A simple ping command should do the job. Make sure you dreamcast is powered on.
+A simple ping command should do the job.
 
 `ping [local IP adress] <- replace this be the adress you assigned in step 3.`
 
