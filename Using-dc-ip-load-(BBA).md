@@ -15,7 +15,7 @@ toolchains$ git clone git://github.com/thentenaar/dc-load-ip.git
 # .. repository cloned to /toolchains/dc-load-ip/ here .. 
 ```
 
-###Prepare a path for the tool
+### Prepare a path for the tool
 
 By default `/usr/local/dc/bin will` be included in the binary PATH via KOS environment.  We can use this to create a place for dc-load-ip to go.
 
@@ -26,7 +26,7 @@ toolchains$ sudo mkdir /usr/local/dc/bin
 toolchains$ sudo chown myusername:myusername /usr/local/dc/bin
 ```
 
-###Set up the network configuration for the DC
+### Set up the network configuration for the DC
 
 It's preferable to use the ARP version to make sure the CD can be used with the DC on any network configuration.  To configure ARP mode edit the `Makefile.cfg` file in the `/opt/toolchains/dc-load-ip` folder, and change the network section to look like the one below instead of the default.  Also update the installation folder with the `/usr/local/dc/bin` path we created above.
 
@@ -41,7 +41,7 @@ DREAMCAST_IP   = 000.000.000.000
 TOOLINSTALLDIR = /usr/local/dc/bin
 ```
 
-###Build dc-load-ip
+### Build dc-load-ip
 
 Change to dc-load-ip folder and build the project.
 
@@ -51,7 +51,7 @@ dc-load-ip$ make install
 # ... compiling and installation goes here ...
 ```
 
-###Burn the dc-load-ip disc
+### Burn the dc-load-ip disc
 
 Make sure you have the 'wodim' packages installed on your system first.  Insert a blank CD-R disc in your burner.  If you have a tool that can burn DiscJuggler images, you can find a pre-built dc-load-ip disc here:
 
@@ -59,7 +59,7 @@ Make sure you have the 'wodim' packages installed on your system first.  Insert 
 
 If you burn the pre-built disc image, you can skip to the "Configuring the ARP address for the DC" part of this guide.
 
-###Finding and setting your burner
+### Finding and setting your burner
 
 Run the following to determine your recorder information, this is an example of what is used on my system, your device(s) may differ:
 
