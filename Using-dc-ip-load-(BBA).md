@@ -1,5 +1,5 @@
 # Setting up dc-load-ip for network builds.
-Taken from [CubicVR](https://github.com/cjcliffe/CubicVR/wiki/Dreamcast:-dc-load-ip)
+_Original source from [CubicVR](https://github.com/cjcliffe/CubicVR/wiki/Dreamcast:-dc-load-ip)_
 
 ### Prerequisites
 
