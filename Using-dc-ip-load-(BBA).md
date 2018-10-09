@@ -11,7 +11,7 @@ First clone the dc-load-ip GIT repository:
 
 ```sh
 ~$ cd /opt/toolchains
-toolchains$ git clone git://github.com/thentenaar/dc-load-ip.git
+git clone git://github.com/thentenaar/dc-load-ip.git
 # .. repository cloned to /toolchains/dc-load-ip/ here .. 
 ```
 
@@ -21,9 +21,9 @@ By default `/usr/local/dc/bin will` be included in the binary PATH via KOS envir
 
 Create folders and set permissions:
 ```sh
-toolchains$ sudo mkdir /usr/local/dc
-toolchains$ sudo mkdir /usr/local/dc/bin
-toolchains$ sudo chown myusername:myusername /usr/local/dc/bin
+sudo mkdir /usr/local/dc
+sudo mkdir /usr/local/dc/bin
+sudo chown myusername:myusername /usr/local/dc/bin
 ```
 
 ### Set up the network configuration for the DC
