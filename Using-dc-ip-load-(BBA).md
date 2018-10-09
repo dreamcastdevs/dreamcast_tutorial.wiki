@@ -13,7 +13,7 @@ Next, boot DC-LOAD-IP in your dreamcast, with your BBA connected in order to get
 The third line is your MAC adress. It should look something like 00:04:5d:2a:0f.
 Note that down we'll need it later.
 
-## oOmputer side
+## Computer side
 We'll use the arp fonction to get your computer to "give" an IP adress to your Dreamcast based on its mac adress. In a terminal, enter:
 
 ` sudo arp -s [local IP adress] [MAC adress]`
