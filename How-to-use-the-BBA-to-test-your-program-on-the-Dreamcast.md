@@ -28,7 +28,7 @@ At this point, you should be able to see if your dreamcast is connected.
 
 A simple ping command should do the job.
 
-`ping [local IP adress] <- replace this be the adress you assigned in step 3.`
+`ping [local IP adress]`
 
 you should get a message like : 64 byte from [local IP adress] .... blabla ... time=xx ms
 
