@@ -3,13 +3,13 @@ This tutorial has been tested on a new Linux Mint 19.1 install.
 My dreamcast is connected directly to my computer, no router in between.
 
 ## Dreamcast side
-Get a selfbooting version of [dc-load-ip](http://download.sizious.com/dc/dctool/dcload-ip-1.0.4.7z). I've burned this with imgburn without any problem.
+Get a selfbooting version of [dc-load-ip](http://download.sizious.com/dc/dctool/dcload-ip-1.0.4.7z). I've burned this with [imgburn](https://www.instructables.com/id/Dreamcast-Burn-Games-with-ImgBurn/) without any problem.
 
 Next, boot **dc-load-ip** in your dreamcast and make sure your BBA is connected in order to get your BBA mac adress.
 
 Once the green screen appears, note down your MAC adress. It should look something like 
 
-`00:04:5d:2a:0f:4d`
+`10:04:5d:2b:0f:4d`
 
 Note it down because we'll need it later.
 
