@@ -4,10 +4,10 @@ This page attemps to provide all the tool your need to enable ROQ playback in KO
 
 You can use FFMPEG to encode your video to the ROQ format
 
-`ffmpeg -i input_video.mp4 -f 30 output_video.roq`
+`ffmpeg -i input_video.mp4 -r 30 output_video.roq`
 
 * -s : _Size_
-* -f : _Framerate_
+* -r : _Framerate_
 * -b:v : _Video Bitrate_
 * -b:a : _Audio Bitrate_
 * -vf scale=640:436,pad=640:448:0:6
